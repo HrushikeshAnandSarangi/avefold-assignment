@@ -26,3 +26,7 @@ Use `scripts/log-prompt.ps1 -Prompt "..."` to append a future prompt.
 ## 2026-12-21T00:50:16+05:30
 
 > Fix this, content is now overflowing from the card but due to overflow-hidden it has become hidden. Make it bounded within the space
+
+## 2026-12-21T01:08:27+05:30
+
+> Remove repetitive content like duplicate LinkedIn, GitHub, portfolio or web buttons and make it compact in 100vh x 100vw. Use ui fixer skill

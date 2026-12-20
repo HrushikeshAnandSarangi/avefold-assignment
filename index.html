@@ -67,11 +67,11 @@
     .world {
       position: relative;
       width: 100vw;
-      height: auto;
+      height: 100dvh;
       max-width: 100%;
       min-height: 100dvh;
       isolation: isolate;
-      overflow-x: hidden;
+      overflow: hidden;
       background:
         radial-gradient(circle at 12% 12%, var(--lime-wash), transparent 27rem),
         radial-gradient(circle at 87% 84%, var(--lime-wash), transparent 25rem),
@@ -102,7 +102,7 @@
       opacity: .68;
     }
 
-    .shell { width: min(1180px, calc(100% - 36px)); min-height: 100dvh; margin: 0 auto; }
+    .shell { width: min(1180px, calc(100% - 36px)); height: 100dvh; margin: 0 auto; }
     .topbar {
       display: flex;
       justify-content: flex-end;
@@ -139,8 +139,8 @@
     [data-theme="dark"] .theme-toggle .moon { display: block; }
     .theme-toggle-label { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
 
-    main { display: grid; grid-template-rows: auto auto; min-height: calc(100dvh - 104px); padding: 20px 0 12px; }
-    .profile-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(380px, .88fr); gap: 18px; min-height: 0; align-items: stretch; }
+    main { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: calc(100dvh - 104px); min-height: 0; padding: 20px 0 12px; }
+    .profile-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(380px, .88fr); gap: 18px; min-height: 0; height: 100%; align-items: stretch; }
     .panel { border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); box-shadow: 0 22px 70px var(--shadow); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
     .profile-card { position: relative; display: flex; align-items: flex-start; min-height: 0; padding: clamp(22px, 2.8vw, 38px); }
     .profile-card::before { content: ""; position: absolute; width: 170px; height: 170px; right: -38px; top: -42px; border: 1px solid var(--lime); opacity: .5; transform: rotate(26deg); }
@@ -165,7 +165,7 @@
     .note { margin: 22px 0 0; font-family: var(--script); font-size: 20px; line-height: 1; transform: rotate(-4deg); }
     .note::before { content: "↳"; display: inline-block; margin-right: 8px; color: var(--lime); transform: rotate(10deg); }
 
-    .side-column { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 18px; min-height: 0; }
+    .side-column { display: grid; grid-template-rows: minmax(0, 1fr); gap: 0; min-height: 0; }
     .mascot-stage { position: relative; overflow: hidden; min-height: 0; padding: 28px; background: var(--sky); }
     .mascot-stage::before { content: ""; position: absolute; inset: 18px; border: 1px dashed var(--line-strong); border-radius: 15px; pointer-events: none; }
     .mascot-wrap { position: absolute; left: 50%; top: 47%; width: 220px; height: 286px; transform: translate(calc(-50% + var(--bear-x, 0px)), calc(-50% + var(--bear-y, 0px))) rotate(var(--bear-tilt, 0deg)); cursor: pointer; transition: transform 600ms cubic-bezier(.22, 1, .36, 1); }
@@ -202,11 +202,6 @@
     .speech.pop { opacity: 0; transform: translateY(10px) rotate(1deg); }
     .speech-hint { display: block; margin-top: 7px; color: var(--lime); font-size: 10px; }
 
-    .links-panel { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
-    .social-link { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 45px; font-size: 10px; font-weight: 700; transition: background 300ms ease, color 300ms ease, transform 300ms cubic-bezier(.22,1,.36,1); }
-    .social-link + .social-link { border-left: 1px solid var(--line); }
-    .social-link:hover { background: var(--lime); color: #17210f; transform: translateY(-2px); }
-    .social-link .icon { width: 15px; height: 15px; }
 
     .profile-strip { display: grid; grid-template-columns: minmax(200px, .9fr) repeat(3, 1fr); gap: 0; margin-top: 14px; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
     .strip-note { margin: 0; padding: 22px 28px 22px 0; font-family: var(--script); font-size: 24px; line-height: 1; transform: rotate(-2deg); }
@@ -228,13 +223,13 @@
       .note { margin-top: 18px; font-size: 18px; }
     }
     @media (max-width: 900px) {
-      .world { overflow: auto; }
+      .world { height: auto; min-height: 100dvh; overflow-x: hidden; overflow-y: auto; }
       .shell { height: auto; min-height: 100dvh; }
       main { height: auto; min-height: calc(100dvh - 104px); }
       .profile-grid { grid-template-columns: 1fr; height: auto; }
       .profile-card { overflow: visible; }
       h1 { font-size: clamp(2.8rem, 8vw, 4.4rem); }
-      .side-column { grid-template-rows: auto auto; }
+      .side-column { grid-template-rows: auto; }
       .mascot-stage { min-height: 360px; }
     }
     @media (max-width: 560px) {
@@ -247,7 +242,6 @@
       .note { margin-top: 24px; }
       .mascot-stage { min-height: 300px; padding: 20px; }
       .speech { left: 20px; right: 20px; }
-      .links-panel { grid-template-columns: 1fr; }
       .profile-strip { display: none; }
       .strip-note { padding: 20px 0; }
       .signal { border-left: 0; border-top: 1px solid var(--line); }
@@ -304,11 +298,6 @@
               </div>
               <div class="speech" id="speech" aria-live="polite">Hi, I'm Hrushikesh's sidekick! Click me again.<span class="speech-hint">tap the bear for a recruiter-ready fact</span></div>
             </section>
-            <nav class="panel links-panel" aria-label="External profiles">
-              <a class="social-link" href="https://www.linkedin.com/in/hrushikesh-anand-sarangi-645b02269/" target="_blank" rel="noreferrer"><i class="icon" data-lucide="linkedin" aria-hidden="true"></i>LinkedIn</a>
-              <a class="social-link" href="https://github.com/HrushikeshAnandSarangi" target="_blank" rel="noreferrer"><i class="icon" data-lucide="github" aria-hidden="true"></i>GitHub</a>
-              <a class="social-link" href="https://hrushikesh-ten.vercel.app/" target="_blank" rel="noreferrer"><i class="icon" data-lucide="globe-2" aria-hidden="true"></i>Web</a>
-            </nav>
           </div>
         </section>
 
