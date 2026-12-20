@@ -22,3 +22,7 @@ Use `scripts/log-prompt.ps1 -Prompt "..."` to append a future prompt.
 ## 2026-12-21T00:45:21+05:30
 
 > Still you have not fixed this: Each word of my name should consume 1 line and the next word should start from the next line, and the download button to my resume is hidden because of the overflow of the content. Fix this. After that, do another 200 iterations of detailing for the mascot animation and note it down.
+
+## 2026-12-21T00:50:16+05:30
+
+> Fix this, content is now overflowing from the card but due to overflow-hidden it has become hidden. Make it bounded within the space
