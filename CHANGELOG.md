@@ -4,6 +4,8 @@ This file tracks the repository's commit history. Run `scripts/update-changelog.
 
 ## 2026-12-21
 
+- `ee8cf384c194d541f363e517169b3b509e1a84b3` - fix: restore mascot pitch and track corneal dots (HrushikeshAnandSarangi)
+- `1f6e07a18de6fc800bce3ae7afecf549c346551f` - docs: record mascot interaction cleanup (HrushikeshAnandSarangi)
 - `236dcadc65cf8a302c98b8bb6468674e18a8898f` - fix: remove recruiter fact mascot interaction (HrushikeshAnandSarangi)
 - `b38316cb45544963308ce71a8ed8e5f767d7f015` - docs: record profile layout rearrangement (HrushikeshAnandSarangi)
 - `d588a717c529a5b3b9343c37a15990fa559986d7` - fix: rearrange profile content to prevent overlap (HrushikeshAnandSarangi)
