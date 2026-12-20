@@ -139,7 +139,7 @@
     [data-theme="dark"] .theme-toggle .moon { display: block; }
     .theme-toggle-label { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
 
-    main { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: calc(100dvh - 104px); min-height: 0; padding: 20px 0 12px; }
+    main { display: grid; grid-template-rows: minmax(0, 1fr); height: calc(100dvh - 104px); min-height: 0; padding: 20px 0 12px; }
     .profile-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(380px, .88fr); gap: 18px; min-height: 0; height: 100%; align-items: stretch; }
     .panel { border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); box-shadow: 0 22px 70px var(--shadow); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
     .profile-card { position: relative; display: flex; align-items: flex-start; min-height: 0; padding: clamp(22px, 2.8vw, 38px); }
@@ -162,8 +162,6 @@
     .resume-link { margin-top: 10px; color: var(--lime); }
     .hero-actions .resume-link { margin-top: 0; color: #f8fbf4; background: var(--lime); border-color: var(--lime); box-shadow: 0 4px 0 color-mix(in srgb, var(--lime) 72%, var(--ink)); }
     .hero-actions .resume-link:hover { color: #17210f; background: var(--lime-soft); }
-    .note { margin: 22px 0 0; font-family: var(--script); font-size: 20px; line-height: 1; transform: rotate(-4deg); }
-    .note::before { content: "↳"; display: inline-block; margin-right: 8px; color: var(--lime); transform: rotate(10deg); }
 
     .side-column { display: grid; grid-template-rows: minmax(0, 1fr); gap: 0; min-height: 0; }
     .mascot-stage { position: relative; overflow: hidden; min-height: 0; padding: 28px; background: var(--sky); }
@@ -203,11 +201,6 @@
     .speech-hint { display: block; margin-top: 7px; color: var(--lime); font-size: 10px; }
 
 
-    .profile-strip { display: grid; grid-template-columns: minmax(200px, .9fr) repeat(3, 1fr); gap: 0; margin-top: 14px; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
-    .strip-note { margin: 0; padding: 22px 28px 22px 0; font-family: var(--script); font-size: 24px; line-height: 1; transform: rotate(-2deg); }
-    .signal { padding: 22px 16px; border-left: 1px solid var(--line); }
-    .signal strong { display: block; color: var(--lime); font-family: var(--display); font-size: 21px; letter-spacing: -.04em; }
-    .signal span { display: block; margin-top: 7px; font-size: 10px; line-height: 1.4; }
     footer { display: flex; justify-content: space-between; gap: 18px; height: 32px; padding: 8px 0; color: color-mix(in srgb, var(--ink) 55%, transparent); font-size: 10px; }
 
     @keyframes mascot-breathe { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-7px) rotate(1deg); } }
@@ -220,14 +213,12 @@
       h1 { font-size: clamp(2.9rem, 5.5vw, 4.4rem); }
       .bio { font-size: 11px; }
       .skill-row { margin: 14px 0 18px; }
-      .note { margin-top: 18px; font-size: 18px; }
     }
     @media (max-width: 900px) {
       .world { height: auto; min-height: 100dvh; overflow-x: hidden; overflow-y: auto; }
       .shell { height: auto; min-height: 100dvh; }
       main { height: auto; min-height: calc(100dvh - 104px); }
       .profile-grid { grid-template-columns: 1fr; height: auto; }
-      .profile-card { overflow: visible; }
       h1 { font-size: clamp(2.8rem, 8vw, 4.4rem); }
       .side-column { grid-template-rows: auto; }
       .mascot-stage { min-height: 360px; }
@@ -239,13 +230,9 @@
       .profile-card { padding: 24px 20px 28px; }
       h1 { font-size: clamp(2.45rem, 12vw, 3.8rem); }
       .contact-row { grid-template-columns: 1fr; }
-      .note { margin-top: 24px; }
       .mascot-stage { min-height: 300px; padding: 20px; }
       .speech { left: 20px; right: 20px; }
-      .profile-strip { display: none; }
-      .strip-note { padding: 20px 0; }
-      .signal { border-left: 0; border-top: 1px solid var(--line); }
-      footer { flex-direction: column; }
+      footer { flex-direction: column; height: auto; min-height: 32px; padding-bottom: 14px; }
     }
   </style>
 </head>
@@ -280,7 +267,6 @@
                 <a class="contact-link" href="https://github.com/HrushikeshAnandSarangi" target="_blank" rel="noreferrer"><i class="icon" data-lucide="github" aria-hidden="true"></i>GitHub</a>
                 <a class="contact-link" href="https://hrushikesh-ten.vercel.app/" target="_blank" rel="noreferrer"><i class="icon" data-lucide="arrow-up-right" aria-hidden="true"></i>Portfolio</a>
               </div>
-              <p class="note">built for the curious, the practical, and the next hard problem</p>
             </div>
           </article>
 
@@ -301,15 +287,9 @@
           </div>
         </section>
 
-        <section class="profile-strip" aria-label="Working signals">
-          <p class="strip-note">Make the useful thing feel inevitable.</p>
-          <div class="signal"><strong>systems</strong><span>Designs for clarity at scale.</span></div>
-          <div class="signal"><strong>shipping</strong><span>Turns ideas into usable prototypes.</span></div>
-          <div class="signal"><strong>ownership</strong><span>Finds the work behind the ticket.</span></div>
-        </section>
       </main>
 
-      <footer><span>Hrushikesh Anand Sarangi</span><span>Open to thoughtful engineering conversations</span></footer>
+      <footer><span>Make the useful thing feel inevitable.</span><span>Hrushikesh Anand Sarangi - Open to thoughtful engineering conversations</span></footer>
     </div>
   </div>
 

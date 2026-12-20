@@ -30,3 +30,7 @@ Use `scripts/log-prompt.ps1 -Prompt "..."` to append a future prompt.
 ## 2026-12-21T01:08:27+05:30
 
 > Remove repetitive content like duplicate LinkedIn, GitHub, portfolio or web buttons and make it compact in 100vh x 100vw. Use ui fixer skill
+
+## 2026-12-21T01:12:06+05:30
+
+> Fix the overflow using the ui fixer skill and rearrange the elements
