@@ -14,3 +14,7 @@ Use `scripts/log-prompt.ps1 -Prompt "..."` to append a future prompt.
 ## 2026-12-21T00:19:36+05:30
 
 > It should all fit within 100vh and 100vw only , redo it
+
+## 2026-12-21T00:28:35+05:30
+
+> Remove this : Also where is the download button to download my resume , Also Make the animation of the theme toggler based on fluid mechanics , and Improve the light theme. Also run atleast 20-30 iterations and improve the mascot and its animation I meant to change the animation on toggling themes not inverting its color and instead of the normal teddy bear make it hooded teddy bear. Improve the whole animation and beneath the bear what is that sphere is it a sun or a moon , improve the whole section
