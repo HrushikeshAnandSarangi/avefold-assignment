@@ -4,6 +4,8 @@ This file tracks the repository's commit history. Run `scripts/update-changelog.
 
 ## 2026-12-21
 
+- `4c829cbfaa9c710d6071b1dad94c788a3156d82a` - fix: remove duplicate profile links and compact viewport (HrushikeshAnandSarangi)
+- `b365e40b326e1499384db8d6a91e32971bea010e` - docs: record responsive card fix (HrushikeshAnandSarangi)
 - `d7d212d4e8c01c3887bb27af89ad44d6f072d52c` - fix: make profile card non-scrollable and responsive (HrushikeshAnandSarangi)
 - `27bee84271c71f150c9187989baf8d7e0f37b3d2` - docs: record bounded profile fix (HrushikeshAnandSarangi)
 - `3e5a3fc90002f1ea345f1cc4e90c31fe23e9e92a` - fix: bound profile content inside card (HrushikeshAnandSarangi)
