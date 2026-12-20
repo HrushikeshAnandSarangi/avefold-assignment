@@ -142,26 +142,27 @@
     main { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: calc(100dvh - 104px); padding: 20px 0 12px; }
     .profile-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(380px, .88fr); gap: 18px; min-height: 0; height: 100%; align-items: stretch; }
     .panel { border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); box-shadow: 0 22px 70px var(--shadow); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
-    .profile-card { position: relative; overflow: hidden; min-height: 0; padding: clamp(24px, 3.5vw, 48px); }
+    .profile-card { position: relative; display: flex; align-items: center; overflow: hidden; min-height: 0; padding: clamp(22px, 2.8vw, 38px); }
     .profile-card::before { content: ""; position: absolute; width: 170px; height: 170px; right: -38px; top: -42px; border: 1px solid var(--lime); opacity: .5; transform: rotate(26deg); }
     .profile-card::after { content: ""; position: absolute; width: 100px; height: 100px; right: 18px; top: 12px; border: 1px solid var(--line-strong); opacity: .55; transform: rotate(26deg); }
     .intro { position: relative; z-index: 1; max-width: 700px; }
     h1, h2, h3 { font-family: var(--display); letter-spacing: -.055em; }
-    h1 { max-width: 100%; margin: 15px 0 18px; font-size: clamp(3.4rem, 6.6vw, 6.3rem); line-height: .82; overflow-wrap: break-word; }
+    h1 { max-width: 100%; margin: 0 0 16px; font-size: clamp(3rem, 5.5vw, 5.4rem); line-height: .78; overflow-wrap: break-word; }
+    .name-line { display: block; white-space: nowrap; }
     .name-accent { color: var(--lime); }
-    .bio { max-width: 59ch; margin: 0; font-size: 14px; line-height: 1.85; color: color-mix(in srgb, var(--ink) 76%, transparent); }
-    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 28px; }
-    .skill-row { display: flex; flex-wrap: wrap; gap: 0; margin: 28px 0 34px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .bio { max-width: 59ch; margin: 0; font-size: 12px; line-height: 1.55; color: color-mix(in srgb, var(--ink) 76%, transparent); }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 18px; }
+    .skill-row { display: flex; flex-wrap: wrap; gap: 0; margin: 18px 0 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .skill { padding: 11px 14px 11px 0; margin-right: 14px; font-size: 11px; font-weight: 600; }
     .skill + .skill { padding-left: 14px; border-left: 1px solid var(--line); }
     .contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 560px; }
-    .contact-link, .resume-link { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 10px 13px; border: 1px solid var(--line-strong); border-radius: 10px; background: transparent; font-size: 11px; font-weight: 600; transition: transform 320ms cubic-bezier(.22,1,.36,1), background 320ms ease, color 320ms ease; }
+    .contact-link, .resume-link { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 8px 11px; border: 1px solid var(--line-strong); border-radius: 10px; background: transparent; font-size: 10px; font-weight: 600; transition: transform 320ms cubic-bezier(.22,1,.36,1), background 320ms ease, color 320ms ease; }
     .contact-link:hover, .resume-link:hover { transform: translateY(-3px); background: var(--lime); color: #17210f; }
     .contact-link .icon, .resume-link .icon { width: 16px; height: 16px; flex: none; }
     .resume-link { margin-top: 10px; color: var(--lime); }
     .hero-actions .resume-link { margin-top: 0; color: #f8fbf4; background: var(--lime); border-color: var(--lime); box-shadow: 0 4px 0 color-mix(in srgb, var(--lime) 72%, var(--ink)); }
     .hero-actions .resume-link:hover { color: #17210f; background: var(--lime-soft); }
-    .note { margin: 48px 0 0; font-family: var(--script); font-size: 25px; line-height: 1; transform: rotate(-4deg); }
+    .note { margin: 22px 0 0; font-family: var(--script); font-size: 20px; line-height: 1; transform: rotate(-4deg); }
     .note::before { content: "↳"; display: inline-block; margin-right: 8px; color: var(--lime); transform: rotate(10deg); }
 
     .side-column { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 18px; min-height: 0; }
@@ -219,12 +220,20 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
     }
+    @media (max-width: 1100px) and (min-width: 901px) {
+      .profile-card { padding: 24px; }
+      h1 { font-size: clamp(2.9rem, 5.5vw, 4.4rem); }
+      .bio { font-size: 11px; }
+      .skill-row { margin: 14px 0 18px; }
+      .note { margin-top: 18px; font-size: 18px; }
+    }
     @media (max-width: 900px) {
       .world { overflow: auto; }
       .shell { height: auto; min-height: 100dvh; }
       main { height: auto; min-height: calc(100dvh - 104px); }
       .profile-grid { grid-template-columns: 1fr; height: auto; }
-      h1 { font-size: clamp(3rem, 7.5vw, 4.5rem); }
+      .profile-card { align-items: flex-start; }
+      h1 { font-size: clamp(2.8rem, 8vw, 4.4rem); }
       .side-column { grid-template-rows: auto auto; }
       .mascot-stage { min-height: 360px; }
     }
@@ -232,10 +241,10 @@
       .shell { width: min(100% - 24px, 1180px); }
       .topbar { height: 58px; padding-top: 12px; }
       main { min-height: calc(100dvh - 90px); padding-top: 12px; }
-      .profile-card { padding: 27px 20px 31px; }
-      h1 { margin-top: 13px; font-size: clamp(2.55rem, 13vw, 4rem); }
+      .profile-card { padding: 24px 20px 28px; }
+      h1 { font-size: clamp(2.45rem, 12vw, 3.8rem); }
       .contact-row { grid-template-columns: 1fr; }
-      .note { margin-top: 36px; }
+      .note { margin-top: 24px; }
       .mascot-stage { min-height: 300px; padding: 20px; }
       .speech { left: 20px; right: 20px; }
       .links-panel { grid-template-columns: 1fr; }
@@ -261,7 +270,7 @@
         <section class="profile-grid" aria-label="Personal profile">
           <article class="panel profile-card">
             <div class="intro">
-              <h1>Hrushikesh <span class="name-accent">Anand</span> Sarangi</h1>
+              <h1><span class="name-line">Hrushikesh</span><span class="name-line name-accent">Anand</span><span class="name-line">Sarangi</span></h1>
               <p class="bio">Backend and full-stack engineer who turns slow manual workflows into automated systems. Open-source contributor, patent co-inventor, and hackathon winner.</p>
               <div class="hero-actions">
                 <a class="resume-link" href="Hrushikesh_resume_Anand.pdf" download><i class="icon" data-lucide="download" aria-hidden="true"></i>Download resume</a>

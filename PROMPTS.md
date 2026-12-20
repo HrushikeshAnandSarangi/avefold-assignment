@@ -18,3 +18,7 @@ Use `scripts/log-prompt.ps1 -Prompt "..."` to append a future prompt.
 ## 2026-12-21T00:28:35+05:30
 
 > Remove this : Also where is the download button to download my resume , Also Make the animation of the theme toggler based on fluid mechanics , and Improve the light theme. Also run atleast 20-30 iterations and improve the mascot and its animation I meant to change the animation on toggling themes not inverting its color and instead of the normal teddy bear make it hooded teddy bear. Improve the whole animation and beneath the bear what is that sphere is it a sun or a moon , improve the whole section
+
+## 2026-12-21T00:45:21+05:30
+
+> Still you have not fixed this: Each word of my name should consume 1 line and the next word should start from the next line, and the download button to my resume is hidden because of the overflow of the content. Fix this. After that, do another 200 iterations of detailing for the mascot animation and note it down.
