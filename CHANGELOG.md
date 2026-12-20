@@ -4,6 +4,8 @@ This file tracks the repository's commit history. Run `scripts/update-changelog.
 
 ## 2026-12-21
 
+- `3e5a3fc90002f1ea345f1cc4e90c31fe23e9e92a` - fix: bound profile content inside card (HrushikeshAnandSarangi)
+- `9f5554610fd34c69c3aa0184c461a6aa828ffb37` - docs: record 200 mascot detail passes (HrushikeshAnandSarangi)
 - `c8bc420d0e81d8b1bc942413e92129980fc49cc0` - fix: stack profile name and expose resume action (HrushikeshAnandSarangi)
 - `afbd259dd28166c877d76d3f97b1c0eb1443ff19` - docs: log mascot iteration pass (HrushikeshAnandSarangi)
 - `d279edbaa0e35397e8e2ddc796c5c1f50d4cbcf4` - fix: refine mascot gaze and responsive heading (HrushikeshAnandSarangi)
