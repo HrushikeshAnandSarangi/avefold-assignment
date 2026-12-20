@@ -179,7 +179,7 @@
     .bear-muzzle { z-index: 3; left: 52px; top: 118px; width: 116px; height: 58px; border-radius: 50%; background: var(--paper); }
     .bear-eye { position: absolute; z-index: 5; top: 103px; width: 12px; height: 17px; border-radius: 50%; background: var(--ink); transition: transform 260ms cubic-bezier(.22,1,.36,1); }
     .bear-eye.left { left: 70px; } .bear-eye.right { right: 70px; }
-    .bear-eye::after { content: ""; position: absolute; top: 3px; left: 3px; width: 4px; height: 4px; border-radius: 50%; background: var(--paper); }
+    .bear-eye::after { content: ""; position: absolute; top: 3px; left: 3px; width: 4px; height: 4px; border-radius: 50%; background: var(--paper); transform: translate(var(--pupil-x, 0px), var(--pupil-y, 0px)); transition: transform 180ms cubic-bezier(.22, 1, .36, 1); }
     .bear-lid { position: absolute; z-index: 8; top: 96px; width: 28px; height: 18px; border-top: 4px solid var(--hood); border-radius: 50%; pointer-events: none; transform: translate(var(--lid-x, 0px), var(--lid-y, 0px)) rotate(var(--lid-tilt, 0deg)); transition: transform 180ms cubic-bezier(.22, 1, .36, 1); }
     .bear-lid.left { left: 62px; } .bear-lid.right { right: 62px; }
     .bear-nose { position: absolute; z-index: 6; top: 136px; left: 100px; width: 20px; height: 14px; border-radius: 55% 55% 60% 60%; background: var(--ink); }
@@ -271,7 +271,7 @@
 
           <div class="side-column">
             <section class="panel mascot-stage" aria-label="Animated mascot">
-              <div class="mascot-wrap" id="mascot">
+              <div class="mascot-wrap" id="mascot" role="button" tabindex="0" aria-label="Ask the sidekick for a recruiter pitch">
                 <div class="mascot" aria-hidden="true">
                   <span class="bear-ear left"></span><span class="bear-ear right"></span>
                   <span class="bear-hood"></span><span class="bear-head"></span><span class="bear-eye left"></span><span class="bear-eye right"></span><span class="bear-lid left"></span><span class="bear-lid right"></span>
@@ -281,7 +281,7 @@
                   <span class="bear-foot left"></span><span class="bear-foot right"></span><span class="mascot-shadow"></span>
                 </div>
               </div>
-              <div class="speech" id="speech">Hi, I'm Hrushikesh's sidekick.</div>
+              <div class="speech" id="speech" aria-live="polite">Hi, I'm Hrushikesh's sidekick! Click me again.</div>
             </section>
           </div>
         </section>
@@ -298,8 +298,22 @@
     const toggle = document.getElementById('themeToggle');
     const toggleLabel = toggle.querySelector('.theme-toggle-label');
     const mascot = document.getElementById('mascot');
+    const speech = document.getElementById('speech');
     const eyes = [...document.querySelectorAll('.bear-eye')];
     const lids = [...document.querySelectorAll('.bear-lid')];
+    const pitch = [
+      'Fun fact: Hrushikesh enjoys turning slow manual workflows into clean, automated systems.',
+      'He works across backend and full-stack surfaces, so he can connect the architecture to the user experience.',
+      'He is a high-level system designer who still cares about low-level programming details.',
+      'He prototypes rapidly to learn early, then hardens the useful path into a reliable product.',
+      'He is an open-source contributor who likes making useful building blocks available to others.',
+      'He is a patent co-inventor, which means he can take an idea from sketch to something defensible.',
+      'He is a hackathon winner who is comfortable making good decisions with a tight clock.',
+      'His north star is removing friction: fewer manual steps, clearer systems, faster feedback.',
+      'He can move between a systems conversation and a pragmatic implementation plan.',
+      'Recruiter summary: curious, practical, and ready for the next hard engineering problem.'
+    ];
+    let pitchIndex = -1;
     let targetPointer = { x: 0, y: 0 };
     let smoothPointer = { x: 0, y: 0 };
     let running = true;
@@ -321,6 +335,20 @@
       window.setTimeout(() => toggle.classList.remove('is-switching'), 800);
     });
 
+    function showPitch() {
+      pitchIndex = (pitchIndex + 1) % pitch.length;
+      speech.classList.add('pop');
+      window.setTimeout(() => {
+        speech.textContent = pitch[pitchIndex];
+        speech.classList.remove('pop');
+      }, 180);
+    }
+
+    mascot.addEventListener('click', showPitch);
+    mascot.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showPitch(); }
+    });
+
     // Emil Kowalski-inspired spring physics: pointer values ease toward targets instead of snapping.
     window.addEventListener('pointermove', (event) => {
       targetPointer.x = (event.clientX / window.innerWidth - .5) * 2;
@@ -331,6 +359,8 @@
         const dy = event.clientY - (rect.top + rect.height / 2);
         const distance = Math.max(1, Math.hypot(dx, dy));
         eye.style.transform = `translate(${Math.max(-3, Math.min(3, dx / distance * 3))}px, ${Math.max(-3, Math.min(3, dy / distance * 3))}px)`;
+        eye.style.setProperty('--pupil-x', `${Math.max(-2, Math.min(2, dx / distance * 2)).toFixed(2)}px`);
+        eye.style.setProperty('--pupil-y', `${Math.max(-2, Math.min(2, dy / distance * 2)).toFixed(2)}px`);
       });
       lids.forEach((lid) => {
         const rect = lid.getBoundingClientRect();

@@ -38,3 +38,7 @@ Use `scripts/log-prompt.ps1 -Prompt "..."` to append a future prompt.
 ## 2026-12-21T01:34:21+05:30
 
 > Remove the recruiter-ready fact from the mascot animation
+
+## 2026-12-21T01:39:46+05:30
+
+> I don't want the recruiter pitch data and handlers and click/keyboard fact cycling removed, I only want the recruiter hint text removed. The cornea or middle dot of the eye is not following the tracking; fix it in the mascot.
