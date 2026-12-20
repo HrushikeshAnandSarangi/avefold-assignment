@@ -4,6 +4,8 @@ This file tracks the repository's commit history. Run `scripts/update-changelog.
 
 ## 2026-12-21
 
+- `d279edbaa0e35397e8e2ddc796c5c1f50d4cbcf4` - fix: refine mascot gaze and responsive heading (HrushikeshAnandSarangi)
+- `375da245e14d97bb3f50733a50d79e745b577578` - docs: record profile refinements (HrushikeshAnandSarangi)
 - `0217841b5cabf04b419ea089787185a2ceb553b4` - feat: refine hooded mascot and fluid theme motion (HrushikeshAnandSarangi)
 - `6b6760cfae9eb38b36a675bebe9b18fca7d3feda` - docs: refresh changelog (HrushikeshAnandSarangi)
 - `8bfbb26b7a5d0e419aecd4548f7eb8ab302bac07` - feat: build interactive personal profile card (HrushikeshAnandSarangi)
