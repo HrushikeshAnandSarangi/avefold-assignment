@@ -166,7 +166,7 @@
     .side-column { display: grid; grid-template-rows: minmax(0, 1fr); gap: 0; min-height: 0; }
     .mascot-stage { position: relative; overflow: hidden; min-height: 0; padding: 28px; background: var(--sky); }
     .mascot-stage::before { content: ""; position: absolute; inset: 18px; border: 1px dashed var(--line-strong); border-radius: 15px; pointer-events: none; }
-    .mascot-wrap { position: absolute; left: 50%; top: 47%; width: 220px; height: 286px; transform: translate(calc(-50% + var(--bear-x, 0px)), calc(-50% + var(--bear-y, 0px))) rotate(var(--bear-tilt, 0deg)); cursor: pointer; transition: transform 600ms cubic-bezier(.22, 1, .36, 1); }
+    .mascot-wrap { position: absolute; left: 50%; top: 47%; width: 220px; height: 286px; transform: translate(calc(-50% + var(--bear-x, 0px)), calc(-50% + var(--bear-y, 0px))) rotate(var(--bear-tilt, 0deg)); transition: transform 600ms cubic-bezier(.22, 1, .36, 1); }
     .mascot-wrap:hover { transform: translate(calc(-50% + var(--bear-x, 0px)), calc(-54% + var(--bear-y, 0px))) rotate(calc(var(--bear-tilt, 0deg) - 2deg)) scale(1.03); }
     .mascot { position: relative; width: 100%; height: 100%; filter: drop-shadow(0 18px 14px var(--shadow)); animation: mascot-breathe 4.2s cubic-bezier(.22, 1, .36, 1) infinite; }
     .bear-ear, .bear-head, .bear-body, .bear-arm, .bear-foot, .bear-muzzle { position: absolute; border: 3px solid var(--ink); background: var(--lime); }
@@ -198,7 +198,6 @@
     .speech { position: absolute; z-index: 5; left: 30px; right: 30px; bottom: 28px; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 13px; background: var(--card); box-shadow: 0 8px 22px var(--shadow); font-size: 12px; line-height: 1.55; transition: transform 420ms cubic-bezier(.22,1,.36,1), opacity 300ms ease; }
     .speech::after { content: ""; position: absolute; left: 34px; bottom: -8px; width: 14px; height: 14px; border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); background: var(--card); transform: rotate(45deg); }
     .speech.pop { opacity: 0; transform: translateY(10px) rotate(1deg); }
-    .speech-hint { display: block; margin-top: 7px; color: var(--lime); font-size: 10px; }
 
 
     footer { display: flex; justify-content: space-between; gap: 18px; height: 32px; padding: 8px 0; color: color-mix(in srgb, var(--ink) 55%, transparent); font-size: 10px; }
@@ -271,8 +270,8 @@
           </article>
 
           <div class="side-column">
-            <section class="panel mascot-stage" aria-label="Interactive recruiter sidekick">
-              <div class="mascot-wrap" id="mascot" role="button" tabindex="0" aria-label="Ask the sidekick for a recruiter pitch">
+            <section class="panel mascot-stage" aria-label="Animated mascot">
+              <div class="mascot-wrap" id="mascot">
                 <div class="mascot" aria-hidden="true">
                   <span class="bear-ear left"></span><span class="bear-ear right"></span>
                   <span class="bear-hood"></span><span class="bear-head"></span><span class="bear-eye left"></span><span class="bear-eye right"></span><span class="bear-lid left"></span><span class="bear-lid right"></span>
@@ -282,7 +281,7 @@
                   <span class="bear-foot left"></span><span class="bear-foot right"></span><span class="mascot-shadow"></span>
                 </div>
               </div>
-              <div class="speech" id="speech" aria-live="polite">Hi, I'm Hrushikesh's sidekick! Click me again.<span class="speech-hint">tap the bear for a recruiter-ready fact</span></div>
+              <div class="speech" id="speech">Hi, I'm Hrushikesh's sidekick.</div>
             </section>
           </div>
         </section>
@@ -299,22 +298,8 @@
     const toggle = document.getElementById('themeToggle');
     const toggleLabel = toggle.querySelector('.theme-toggle-label');
     const mascot = document.getElementById('mascot');
-    const speech = document.getElementById('speech');
     const eyes = [...document.querySelectorAll('.bear-eye')];
     const lids = [...document.querySelectorAll('.bear-lid')];
-    const pitch = [
-      'Fun fact: Hrushikesh enjoys turning slow manual workflows into clean, automated systems.',
-      'He works across backend and full-stack surfaces, so he can connect the architecture to the user experience.',
-      'He is a high-level system designer who still cares about low-level programming details.',
-      'He prototypes rapidly to learn early, then hardens the useful path into a reliable product.',
-      'He is an open-source contributor who likes making useful building blocks available to others.',
-      'He is a patent co-inventor, which means he can take an idea from sketch to something defensible.',
-      'He is a hackathon winner who is comfortable making good decisions with a tight clock.',
-      'His north star is removing friction: fewer manual steps, clearer systems, faster feedback.',
-      'He can move between a systems conversation and a pragmatic implementation plan.',
-      'Recruiter summary: curious, practical, and ready for the next hard engineering problem.'
-    ];
-    let pitchIndex = -1;
     let targetPointer = { x: 0, y: 0 };
     let smoothPointer = { x: 0, y: 0 };
     let running = true;
@@ -334,20 +319,6 @@
       requestAnimationFrame(() => toggle.classList.add('is-switching'));
       setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
       window.setTimeout(() => toggle.classList.remove('is-switching'), 800);
-    });
-
-    function showPitch() {
-      pitchIndex = (pitchIndex + 1) % pitch.length;
-      speech.classList.add('pop');
-      window.setTimeout(() => {
-        speech.innerHTML = `${pitch[pitchIndex]}<span class="speech-hint">click again for another recruiter-ready fact</span>`;
-        speech.classList.remove('pop');
-      }, 180);
-    }
-
-    mascot.addEventListener('click', showPitch);
-    mascot.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showPitch(); }
     });
 
     // Emil Kowalski-inspired spring physics: pointer values ease toward targets instead of snapping.
