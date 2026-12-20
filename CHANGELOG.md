@@ -4,6 +4,8 @@ This file tracks the repository's commit history. Run `scripts/update-changelog.
 
 ## 2026-12-21
 
+- `236dcadc65cf8a302c98b8bb6468674e18a8898f` - fix: remove recruiter fact mascot interaction (HrushikeshAnandSarangi)
+- `b38316cb45544963308ce71a8ed8e5f767d7f015` - docs: record profile layout rearrangement (HrushikeshAnandSarangi)
 - `d588a717c529a5b3b9343c37a15990fa559986d7` - fix: rearrange profile content to prevent overlap (HrushikeshAnandSarangi)
 - `4aad47fdca226e23c1bb838da587652055efb639` - docs: record compact profile cleanup (HrushikeshAnandSarangi)
 - `4c829cbfaa9c710d6071b1dad94c788a3156d82a` - fix: remove duplicate profile links and compact viewport (HrushikeshAnandSarangi)
