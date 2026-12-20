@@ -67,11 +67,11 @@
     .world {
       position: relative;
       width: 100vw;
-      height: 100dvh;
+      height: auto;
       max-width: 100%;
       min-height: 100dvh;
       isolation: isolate;
-      overflow: hidden;
+      overflow-x: hidden;
       background:
         radial-gradient(circle at 12% 12%, var(--lime-wash), transparent 27rem),
         radial-gradient(circle at 87% 84%, var(--lime-wash), transparent 25rem),
@@ -102,7 +102,7 @@
       opacity: .68;
     }
 
-    .shell { width: min(1180px, calc(100% - 36px)); height: 100dvh; margin: 0 auto; }
+    .shell { width: min(1180px, calc(100% - 36px)); min-height: 100dvh; margin: 0 auto; }
     .topbar {
       display: flex;
       justify-content: flex-end;
@@ -139,10 +139,10 @@
     [data-theme="dark"] .theme-toggle .moon { display: block; }
     .theme-toggle-label { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
 
-    main { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: calc(100dvh - 104px); padding: 20px 0 12px; }
-    .profile-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(380px, .88fr); gap: 18px; min-height: 0; height: 100%; align-items: stretch; }
+    main { display: grid; grid-template-rows: auto auto; min-height: calc(100dvh - 104px); padding: 20px 0 12px; }
+    .profile-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(380px, .88fr); gap: 18px; min-height: 0; align-items: stretch; }
     .panel { border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); box-shadow: 0 22px 70px var(--shadow); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
-    .profile-card { position: relative; display: flex; align-items: flex-start; overflow-x: hidden; overflow-y: auto; min-height: 0; padding: clamp(22px, 2.8vw, 38px); scrollbar-width: thin; scrollbar-color: var(--lime) transparent; }
+    .profile-card { position: relative; display: flex; align-items: flex-start; min-height: 0; padding: clamp(22px, 2.8vw, 38px); }
     .profile-card::before { content: ""; position: absolute; width: 170px; height: 170px; right: -38px; top: -42px; border: 1px solid var(--lime); opacity: .5; transform: rotate(26deg); }
     .profile-card::after { content: ""; position: absolute; width: 100px; height: 100px; right: 18px; top: 12px; border: 1px solid var(--line-strong); opacity: .55; transform: rotate(26deg); }
     .intro { position: relative; z-index: 1; width: 100%; max-width: 700px; min-width: 0; margin: auto 0; }
